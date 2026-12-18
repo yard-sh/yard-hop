@@ -119,7 +119,7 @@ Nothing serves a draft; publishing is the deploy. To try a release before
 anyone else sees it, give a sandbox a channel of its own (a second channel
 needs Pro): run `yard channels create Preview`, `yard sandbox create preview`
 and `yard sandbox channel Preview --sandbox preview`, then publish with
-`--channel Preview`; `yard channels set-current v0.1.0 --channel Production`
+`--channel Preview`; `yard releases promote v0.1.0 --channel Production`
 ships it. A sandbox has its own database, so test links never reach the real
 one. Use `yard db query "select * from links"` to look at the data, and
 `yard service logs` to read the service's logs.
