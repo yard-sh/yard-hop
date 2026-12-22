@@ -59,7 +59,7 @@ handler:
 
 The service is `public` because short links have to work for everyone. The
 API still knows who is asking: when a visitor is signed in, the Yard edge adds
-a trusted `X-Yard-User-Id` header (and strips any the client sends). No header
+a trusted `Yard-User-Id` header (and strips any the client sends). No header
 means 401, and every query is scoped to that user id. So you only ever see or
 delete your own links.
 
@@ -102,7 +102,7 @@ background so every phone can scan them, in light mode and dark mode alike.
   the top of `links/_service.js`.
 - **Make it paid.** Keep the service `public` so short links still open for
   everyone. Then only allow paying users to create links: in `handleAPI`, reject
-  requests where `X-Yard-Entitlement` is `none`. Finally, set a price on the
+  requests where `Yard-Entitlement` is `none`. Finally, set a price on the
   tier in `.yard/settings.json`.
 - **Schema changes.** Add a new numbered file (`0002_….sql`) to
   `.yard/migrations/`. Never edit a migration that has already been applied.

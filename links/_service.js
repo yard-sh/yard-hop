@@ -6,7 +6,7 @@
 //
 // The service is public because anyone may follow a short link. Making and
 // managing links needs a Yard Auth sign-in: for a signed-in visitor the edge
-// adds a trusted X-Yard-User-Id header, and it strips any the client sends.
+// adds a trusted Yard-User-Id header, and it strips any the client sends.
 // There is deliberately no login code anywhere in this project.
 //
 //   GET    /                  back to the landing page
@@ -49,7 +49,7 @@ export default {
 };
 
 async function handleAPI(request, env, path) {
-  const user = request.headers.get("X-Yard-User-Id");
+  const user = request.headers.get("Yard-User-Id");
   if (!user) return json({ error: "Sign in to make short links." }, 401);
 
   if (path === "/api/links") {
