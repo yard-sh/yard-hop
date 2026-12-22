@@ -42,7 +42,7 @@
     const me = await fetch(new URL("__yard/auth/me", base))
       .then((res) => res.json())
       .catch(() => null);
-    signedIn = Boolean(me?.authenticated);
+    signedIn = Boolean(me?.signed_in);
     renderAccount(me);
     if (!signedIn) return;
 
@@ -179,7 +179,7 @@
 
   function renderAccount(me) {
     const slot = $("account");
-    if (!me?.authenticated) {
+    if (!me?.signed_in) {
       slot.replaceChildren(link("Sign in", LOGIN, "btn"));
       return;
     }
